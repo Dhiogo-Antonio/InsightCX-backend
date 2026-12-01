@@ -7,11 +7,7 @@ use Illuminate\Http\Request;
 
 class SugestaoController extends Controller
 {
-    /**
-     * Listar sugestões.
-     * Administrador vê todas.
-     * Demais usuários veem as sugestões da própria empresa.
-     */
+    
     public function index(Request $request)
     {
         $usuario = $request->user();
@@ -25,9 +21,7 @@ class SugestaoController extends Controller
         return response()->json($query->get(), 200);
     }
 
-    /**
-     * Cadastrar sugestão.
-     */
+   
     public function store(Request $request)
     {
         $usuario = $request->user();
@@ -74,9 +68,7 @@ class SugestaoController extends Controller
         return response()->json($sugestao, 200);
     }
 
-    /**
-     * Atualizar sugestão.
-     */
+   
     public function update(Request $request, Sugestao $sugestao)
     {
         $usuario = $request->user();
@@ -102,9 +94,7 @@ class SugestaoController extends Controller
         ], 200);
     }
 
-    /**
-     * Excluir sugestão.
-     */
+    
     public function destroy(Request $request, Sugestao $sugestao)
     {
         $usuario = $request->user();

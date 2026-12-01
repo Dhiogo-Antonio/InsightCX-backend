@@ -10,16 +10,16 @@ use App\Http\Controllers\EmpresaController;
 use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\SugestaoController;
 
-// Cadastro
+
 Route::post('/cadastrar', [AuthController::class, 'cadastrar']);
 
-// Login público
+
 Route::post('/login', [AuthController::class, 'login']);
 
-// Rotas protegidas
+
 Route::middleware('auth:sanctum')->group(function () {
 
-    // Dados do usuário autenticado
+    
     Route::get('/me', function (Request $request) {
         $usuario = $request->user();
 
@@ -32,13 +32,11 @@ Route::middleware('auth:sanctum')->group(function () {
         ]);
     });
 
-    // Logout
     Route::post('/logout', [AuthController::class, 'logout']);
 
-    // Feedbacks
+  
 
-    // Histórico de feedbacks respondidos
-    // Deve ficar antes da rota dinâmica /feedbacks/{feedback}
+    
     Route::get('/feedbacks/historico-respondidos', [
         FeedbackController::class,
         'historicoRespondidos'
@@ -50,32 +48,32 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/feedbacks/{feedback}', [FeedbackController::class, 'show']);
 
-    // Sugestões
+    
     Route::get('/sugestoes', [SugestaoController::class, 'index']);
 
     Route::get('/sugestoes/{sugestao}', [SugestaoController::class, 'show']);
 
-    // Somente administrador
+   
     Route::middleware('tipo:admin')->group(function () {
 
-        // Usuários
+        
         Route::apiResource('usuarios', UsuarioController::class);
 
-        // Empresas
+        
         Route::apiResource('empresas', EmpresaController::class);
 
-        // Gerenciamento de feedbacks
+        
         Route::apiResource('feedbacks', FeedbackController::class)
             ->except(['index', 'store', 'show']);
 
-        // Gerenciamento de sugestões
+    
         Route::post('/sugestoes', [SugestaoController::class, 'store']);
 
         Route::put('/sugestoes/{sugestao}', [SugestaoController::class, 'update']);
 
         Route::delete('/sugestoes/{sugestao}', [SugestaoController::class, 'destroy']);
 
-        // Respostas dos feedbacks pelo administrador
+        
 
         Route::put(
             '/analises-chatbot/{analise}/aprovar',
